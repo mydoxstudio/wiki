@@ -1,0 +1,51 @@
+site_name: Mydox Studio
+site_description: The official wiki of Mydox Studio
+
+theme:
+  name: material
+  logo: images/light_logo.png?v=1
+  favicon: images/light_logo.png  # optional, your studio logo
+  palette:
+    - scheme: slate        # dark mode default
+      primary: grey
+      accent: light grey
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default      # light mode
+      primary: grey
+      accent: light grey
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.collapsible
+    - navigation.drawer
+    - navigation.instant
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+
+extra_css:
+  - stylesheets/custom.css  # we'll create this next
+
+extra_templates:
+  - discord_button.html
+
+
+nav:
+  - Home: index.md
+  - Plugins:
+      - MydoxHomes:
+          - Overview: plugins/mydoxhomes/overview.md
+          - Installation: plugins/mydoxhomes/install.md
+          - Commands: plugins/mydoxhomes/commands.md
+          - Permissions: plugins/mydoxhomes/permissions.md
+          - API (Optional): plugins/mydoxhomes/api.md
+  - Development:
+      - Contributing: dev/contributing.md
+      - Coding Style: dev/style.md
+      - Build System: dev/build.md
+  - About: about.md
