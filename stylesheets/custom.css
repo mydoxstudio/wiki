@@ -1,0 +1,609 @@
+/* --- Sidebar styling --- */
+.md-sidebar {
+    /* Removed explicit background color here, relying on color-scheme specific blocks below */
+    box-shadow: none !important;
+    border-right: none !important;
+    transition: background-color 0.3s;
+    
+    /* NEW: Rounded corners for the floating effect */
+    border-radius: 8px !important;
+    /* NEW: Margin on the right to separate from content */
+    margin-right: 0.5rem !important; 
+    /* --- FIX: REMOVED margin-bottom: 0.5rem to prevent cutoff --- */
+    
+    /* FIX: Ensure sidebar sticks right under the header and removes the gap */
+    position: sticky !important;
+    top: var(--md-header-height, 3rem) !important; /* Start sidebar exactly where the header ends */
+    
+    /* *** FIX: MAXIMIZE HEIGHT to 100% of available viewport space below header *** */
+    height: calc(100vh - var(--md-header-height, 3rem)) !important; 
+    
+    /* SCROLLBAR FIX: Ensure scrolling is possible, and hide for non-webkit browsers */
+    overflow-y: auto !important; /* AGGRESSIVELY ENSURE INTERNAL SCROLLING */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* NEW FIX: Prevent background color change on sidebar hover */
+.md-sidebar:hover {
+    background-color: inherit !important;
+}
+
+/* CRITICAL FIX: Ensure dark mode sidebar doesn't flash primary color on hover (high specificity) */
+body[data-md-color-scheme="slate"] .md-sidebar:hover {
+    background-color: #242424 !important; /* Force static dark background color */
+}
+
+
+/* WebKit Scrollbar Track/Bar - Always transparent/narrow */
+.md-sidebar::-webkit-scrollbar {
+    width: 6px !important; /* ADJUSTMENT: Reduced scrollbar width from 8px to 6px */
+    background-color: transparent !important; /* MUST be transparent to hide the track */
+}
+
+/* NEW: Explicitly hide the track background to prevent system colors from showing */
+.md-sidebar::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+/* WebKit Scrollbar Thumb - Hidden by default (transparent color) */
+.md-sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent !important; /* Force hides the scrollbar thumb by default */
+    border-radius: 3px; /* ADJUSTMENT: Reduced radius for smaller scrollbar */
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+/* WebKit Scrollbar Thumb - Visible on sidebar hover (with the desired color) */
+.md-sidebar:hover::-webkit-scrollbar-thumb,
+/* NEW: Ensure the thumb color is correct when actively dragging it */
+.md-sidebar::-webkit-scrollbar-thumb:hover,
+.md-sidebar::-webkit-scrollbar-thumb:active {
+    background-color: #363636 !important; /* Force the desired dark gray color on hover/active */
+}
+/* END SCROLLBAR FIX */
+
+
+/* --- Sidebar links & icons spacing --- */
+/* Target specific list items within the navigation */
+.md-nav__item {
+    /* Reverting vertical padding for better spacing in L1/L2 items */
+    padding: 0.1rem 1rem !important; 
+}
+
+/* NEW: Target Level 3 and deeper navigation ITEMS (the LI elements) to remove horizontal padding */
+.md-nav__list .md-nav__list .md-nav__list .md-nav__item {
+    padding-left: 0rem !important; /* Removed all remaining left padding to push link background flush with the edge */
+    padding-right: 0rem !important; /* Removed all remaining right padding to push link background flush with the edge */
+}
+
+/* Styling for the section titles (CONFIGURATION, etc.) */
+.md-nav__title {
+    font-weight: 700 !important; /* Slightly bolder */
+    color: #999999 !important; /* Lighter gray for section headings */
+    text-transform: uppercase !important;
+    font-size: 0.5rem !important; /* Reverting to a slightly larger, readable title size */
+    padding: 0.5rem 1rem 0.2rem 1rem !important; /* Adjusted spacing for titles */
+    opacity: 1 !important;
+}
+
+/* Ensure the link text stands out (Base size for Level 1 and Level 2) */
+.md-nav__link {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    font-size: 0.7rem !important; /* Reverting to a more visible size for main links (L1/L2) */
+    /* Remove text decoration/color change on hover */
+    text-decoration: none !important;
+}
+
+/* NEW: Target Level 3 and deeper navigation links (the A elements) */
+.md-nav__list .md-nav__list .md-nav__list .md-nav__link {
+    font-size: 0.6rem !important; /* Smallest size applied only to L3+ items */
+    color: #9E9E9E !important; /* Default color for L3+ links */
+    
+    /* MANDATORY: Make the link a block element for background/margin control */
+    display: block !important;
+    
+    /* --- EDITED: Set both margins to 0 to expand background edge-to-edge --- */
+    margin: 0 !important; 
+    
+    /* Restored padding on the left to visually indent the text from the LI edge */
+    padding: 0.2rem 0.5rem 0.2rem 0.4rem !important;
+    
+    /* Apply base border-radius so both active and hover states are rounded */
+    border-radius: 4px;
+}
+
+/* L3+ link hover state (text color and #424242 background overlay) */
+.md-nav__list .md-nav__list .md-nav__list .md-nav__link:hover,
+.md-nav__list .md-nav__list .md-nav__list .md-nav__link:focus {
+    background-color: #424242 !important; /* Hover background color */
+    color: #F0F0F0 !important;
+    /* border-radius is inherited from the base style */
+}
+
+/* Remove padding/margin from the root list for a tight fit */
+.md-nav__list {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Remove default link hover/focus background */
+.md-nav__link:focus, 
+.md-nav__link:hover {
+    /* Resetting L1/L2 specific styles to avoid conflict */
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Ensure the currently active/highlighted link is visible (using a subtle background change) */
+/*
+* EDITED: This rule now applies the neutral dark background and light text to L1 and L2 active links,
+* removing the blue border and blue text color.
+*/
+.md-nav__link--active {
+    background-color: #424242 !important; /* Match L3/Hover style */
+    color: #F0F0F0 !important; /* Match L3/Hover style */
+    border-left: none !important; /* Remove the blue accent line */
+    padding-left: 1rem !important; /* Restore full L1/L2 padding */
+}
+
+/*
+* EDITED: L3+ active link styles - match the hover state (#424242 background, #F0F0F0 text)
+* This is for the currently viewed page link.
+*/
+.md-nav__list .md-nav__list .md-nav__list .md-nav__link--active,
+.md-nav__list .md-nav__list .md-nav__list .md-nav__link[aria-current="page"] {
+    font-size: 0.6rem !important;
+    
+    /* NEW: Match hover style */
+    background-color: #424242 !important; 
+    color: #F0F0F0 !important;
+    
+    /* NEW: Remove blue accent bar */
+    border-left: none !important;
+    
+    /* NEW: Restore full original left padding (0.4rem) since the border is gone */
+    padding: 0.2rem 0.5rem 0.2rem 0.4rem !important;
+    
+    /* The margin and border-radius are inherited from the base L3+ link rule */
+}
+
+.md-nav__toggle {
+    color: var(--md-primary-fg-color);
+}
+
+/* --- Header styling (dark & light mode) --- */
+.md-header {
+    transition: background-color 0.3s, color 0.3s;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /* Revert to default border-bottom */
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    /* Blurry transparency effect removed */
+}
+
+/* Ensure the inner header container has zero horizontal padding */
+.md-header__inner {
+    padding-left: 0 !important; /* Force override */
+    padding-right: 0 !important; /* Force override */
+}
+
+/* Dark mode header - Reverted to opaque and shadow restored */
+body[data-md-color-scheme="slate"] .md-header {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3); /* Shadow restored */
+}
+
+/* Light mode header - Reverted to opaque and shadow restored */
+body[data-md-color-scheme="default"] .md-header {
+    background-color: #f5f5f5;
+    color: #000000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Shadow restored */
+}
+
+/* --- Main content flush with header/sidebar --- */
+
+/* FIX: AGGRESSIVE RESET - Ensures the main layout container starts at the top */
+.md-container {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.md-main {
+    margin: 0 !important;
+    background-color: inherit;
+    /* FIX: Ensure the main content starts right below the header */
+    padding-top: 0 !important;
+}
+
+.md-main__inner {
+    /* NEW: Set max-width and use auto margins to center content */
+    max-width: 75rem; /* Max width for content (adjust as needed) */
+    margin-left: auto !important; /* Center the inner content */
+    margin-right: auto !important; /* Center the inner content */
+    
+    /* FIX: Remove top padding from the inner content wrapper */
+    padding-top: 0 !important; /* Force top padding to zero */
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+
+    border-radius: 0;
+    box-shadow: none;
+    background-color: inherit;
+    transition: background-color 0.3s;
+}
+
+/* FIX: Ensure content wrapper does not have unnecessary top margin/padding */
+.md-content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+
+/* --- Dark mode sidebar & content (Explicitly defining both backgrounds) --- */
+body[data-md-color-scheme="slate"] .md-sidebar {
+    background-color: #242424 !important; /* Sidebar: UPDATED to #242424 */
+}
+
+body[data-md-color-scheme="slate"] .md-main {
+    background-color: #1e1e1e !important; /* Main Content: The darker background color */
+}
+
+/* --- Light mode sidebar & content --- */
+body[data-md-color-scheme="default"] .md-sidebar,
+body[data-md-color-scheme="default"] .md-main {
+    background-color: #f5f5f5;
+}
+
+/* --- Logo and site name alignment to the far left corner --- */
+
+/* 1. Remove padding from the navigation bar itself */
+.md-header .md-header-nav {
+    /* Set padding-left to 0 to remove the default space */
+    padding-left: 0 !important; /* Force override */
+}
+
+/* 2. Style the logo container (md-logo) */
+.md-header .md-logo {
+    margin: 0;
+    /* Removed padding-left to snap to the corner */
+    padding-left: 0 !important; /* Force override */
+    padding-right: 0.1rem; /* Reduced space before the site name to 0.1rem for minimal separation */
+    display: flex;
+    align-items: center;
+}
+
+/* Logo size and border radius (preserved) */
+.md-header .md-logo img {
+    width: 44px !important; /* Reduced size to 44px */
+    height: 44px !important; /* Reduced size to 44px */
+    border-radius: 6px; /* Slightly rounded corners */
+}
+
+/* NEW: Invert the logo color in light mode (default) */
+body[data-md-color-scheme="default"] .md-header .md-logo img {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* 3. Style the site name title - Increased specificity (preserved) */
+.md-header__inner .md-header-nav__title {
+    margin-left: 0; /* Ensures the site name is directly adjacent to the logo container */
+    font-weight: 600;
+    color: inherit;
+    line-height: 1;
+    /* Using a higher specificity selector and !important to force the size change */
+    font-size: 0.75rem !important; 
+}
+
+/* --- Search Bar Styling --- */
+
+/* NEW: Apply rounding to all header buttons (including the closed search icon) */
+.md-header__button {
+    border-radius: 8px !important;
+}
+
+/* NEW: Ensure the search button is transparent by default */
+.md-header__button.md-icon--search {
+    background-color: transparent !important;
+}
+
+/* REFINED FIX: Force the search icon hover/focus background to match the header color, 
+   thus removing the unwanted 'fill' and making it appear transparent. */
+body[data-md-color-scheme="slate"] .md-header__button.md-icon--search:hover,
+body[data-md-color-scheme="slate"] .md-header__button.md-icon--search:focus {
+    background-color: #1e1e1e !important; /* Match Dark header background */
+    color: #ffffff !important;
+}
+
+body[data-md-color-scheme="default"] .md-header__button.md-icon--search:hover,
+body[data-md-color-scheme="default"] .md-header__button.md-icon--search:focus {
+    background-color: #f5f5f5 !important; /* Match Light header background */
+    color: #000000 !important;
+}
+
+/* 1. Full-width search modal when active */
+.md-search[data-md-state="open"] {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--md-header-height, 3rem); /* Match header height */
+    max-width: 100% !important;
+}
+
+/* 2. Style the inner container to fill the space */
+.md-search__inner {
+    /* Ensure the parent container of the input is also transparent */
+    background-color: transparent !important; 
+    max-width: 100% !important;
+    height: 100%;
+    margin-right: 1.5rem !important; /* Keep some margin on the right */
+    margin-left: 1.5rem !important; /* Keep some margin on the left */
+}
+
+/* 3. Target the main search input field (shared styles) */
+.md-search__input {
+    /* Increased corner rounding */
+    border-radius: 10px !important; 
+    
+    /* Increased vertical padding for a taller look */
+    padding: 0.65rem 0.5rem 0.65rem 3rem !important;
+    
+    /* Increased font size for better visibility */
+    font-size: 1rem;
+    
+    /* EDITED: Fixed text color for active input (applies to both modes) */
+    color: #808080 !important;
+
+    /* EDITED: Increased default border thickness to 2px */
+    border: 2px solid !important; 
+    box-shadow: none !important;
+    outline: none !important;
+    
+    /* Add a small transition for a smooth hover effect */
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+/* Apply color-mode-based styling for the Search Input */
+
+/* Dark Mode Search Input Styling */
+body[data-md-color-scheme="slate"] .md-search__input {
+    /* NEW: Explicit dark background matching the header */
+    background-color: #1e1e1e !important; 
+    /* Subtle outline for dark mode */
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Placeholder text color in Dark Mode (Kept at #949494) */
+body[data-md-color-scheme="slate"] .md-search__input::placeholder {
+    color: #949494 !important;
+    opacity: 1 !important;
+}
+
+
+/* Light Mode Search Input Styling */
+body[data-md-color-scheme="default"] .md-search__input {
+    /* NEW: Explicit light background matching the header */
+    background-color: #f5f5f5 !important; 
+    /* EDITED: Darker outline for better visibility/inversion in light mode */
+    border-color: rgba(0, 0, 0, 0.4) !important; 
+}
+
+/* Focus state: Add a clearly visible outline/border */
+.md-search__input:focus {
+    /* EDITED: Thicker border using the accent color - 4px */
+    border: 4px solid var(--md-accent-fg-color) !important; 
+    /* Subtle glow effect on focus */
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5) !important; 
+    outline: none !important;
+}
+
+/* Search Icon Positioning (needs adjustment due to increased padding) */
+.md-search__icon {
+    top: 50% !important; /* Center vertically */
+    transform: translateY(-50%) !important;
+    left: 1rem !important; /* Push it further from the edge */
+    
+    /* EDITED: Fixed icon color (applies to both modes) */
+    color: #808080 !important;
+}
+
+/* Search Reset Button Positioning */
+.md-search__reset {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+/* NEW: Styling for Search Suggestions Dropdown (Shared Styles) */
+.md-search__suggestions {
+    /* Match the full width of the search inner container */
+    width: calc(100% - 3rem) !important; 
+    max-height: 400px;
+    overflow-y: auto;
+    /* Position the suggestions right under the input field */
+    top: calc(var(--md-header-height, 3rem) + 0.5rem) !important; 
+    left: 1.5rem !important; /* Align with the left margin of the input field */
+    
+    margin-top: 0;
+    border-radius: 10px; /* Increased rounding */
+    
+    /* Ensure shadow is nice and visible */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    
+    /* Transition for color changes */
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* NEW: Theme-specific styling for Search Suggestions */
+
+/* Dark Mode Suggestions */
+body[data-md-color-scheme="slate"] .md-search__suggestions {
+    background-color: #242424 !important; /* Dark background */
+    color: #ffffff !important;
+}
+
+/* Light Mode Suggestions */
+body[data-md-color-scheme="default"] .md-search__suggestions {
+    background-color: #ffffff !important; /* Light background */
+    color: #000000 !important;
+}
+
+/* Style individual suggestion items */
+.md-search__suggestion {
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px; /* Slight rounding on list items */
+}
+
+/* Style titles and context in suggestions for readability */
+.md-search__suggestion > .md-ellipsis:first-child {
+    font-weight: 600; /* Page title */
+    color: var(--md-accent-fg-color, #e91e63) !important;
+}
+
+/* NEW: Highlighted state (on hover/keyboard navigation) */
+/* Dark Mode Highlight */
+body[data-md-color-scheme="slate"] .md-search__suggestion:focus,
+body[data-md-color-scheme="slate"] .md-search__suggestion--highlight {
+    background-color: #333333 !important; /* Darker background for active state */
+}
+
+/* Light Mode Highlight */
+body[data-md-color-scheme="default"] .md-search__suggestion:focus,
+body[data-md-color-scheme="default"] .md-search__suggestion--highlight {
+    background-color: #EDEDED !important; /* Lighter background for active state */
+}
+
+/* *** AGGRESSIVE FIX: REMOVE DARK OVERLAY *** */
+/* Target the search modal container's pseudo-element overlay, the sibling overlay element, 
+   and the body state class used when a modal is active. */
+.md-search[data-md-state="open"]:before,
+.md-search[data-md-state="open"] ~ .md-overlay, 
+body.md-state--modal > .md-overlay
+{
+    /* Use display: none to completely remove it from the rendering flow */
+    display: none !important; 
+    opacity: 0 !important; 
+    background-color: transparent !important;
+    pointer-events: none !important; 
+}
+
+
+/* --- NEW: Discord Button Styling (Updated to use position: fixed) --- */
+/* Wrapper to position the button within the header */
+#discord-button-wrapper {
+    /* CHANGE: Using fixed position relative to the viewport for reliable placement in the header area */
+    /* Adjust right position to account for the new full-width search modal */
+    right: auto; /* Allow the search modal to take over */
+    left: 1.5rem; 
+    top: 0; 
+    
+    /* Use the Material header height variable for vertical alignment */
+    height: var(--md-header-height, 3rem); 
+    
+    display: flex;
+    align-items: center; /* Vertically center the button */
+    z-index: 1001; /* Ensure it stays above other content */
+    
+    /* Hide the button when search is active so it doesn't overlap the input */
+    visibility: visible;
+    transition: visibility 0s, opacity 0.2s;
+}
+
+.md-search[data-md-state="open"] + #discord-button-wrapper {
+    visibility: hidden;
+    opacity: 0;
+}
+
+
+/* Button styling */
+#discord-button {
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px; /* Little rounded corner */
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s;
+
+    /* Base color matching header, using system variables */
+    color: var(--md-default-fg-color);
+}
+
+/* Styling for Light Mode */
+body[data-md-color-scheme="default"] .md-search__button.md-icon--search + .md-header__button ~ #discord-button-wrapper #discord-button {
+    background-color: #f5f5f5; /* Light header background */
+    border: 1px solid rgba(0, 0, 0, 0.15); /* Thin dark outline */
+}
+
+/* Styling for Dark Mode */
+body[data-md-color-scheme="slate"] .md-search__button.md-icon--search + .md-header__button ~ #discord-button-wrapper #discord-button {
+    background-color: #1e1e1e; /* Dark header background */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Thin light outline */
+}
+
+/* Hover effects */
+#discord-button:hover {
+    opacity: 0.85;
+}
+
+
+/* --- FOOTER STYLING --- */
+
+/* Base Footer Container */
+.md-footer {
+    /* Full width container, positioned after all content */
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px solid; /* Add separation line */
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Inner Footer Content (to apply centering/max-width) */
+.md-footer-meta__inner {
+    /* Inherit the same max-width and centering as the main content area */
+    max-width: 75rem; 
+    margin-left: auto !important; 
+    margin-right: auto !important; 
+    
+    /* Apply horizontal padding similar to the main content area */
+    padding-left: 2rem !important; 
+    padding-right: 2rem !important;
+    
+    /* Center the text within the container */
+    text-align: center;
+}
+
+/* Footer text and links */
+.md-footer-copyright,
+.md-footer-meta a {
+    font-size: 0.75rem; /* Slightly smaller text */
+    font-weight: 400;
+}
+
+/* Dark Mode Footer */
+body[data-md-color-scheme="slate"] .md-footer {
+    background-color: #242424; /* Match sidebar background */
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+body[data-md-color-scheme="slate"] .md-footer-copyright,
+body[data-md-color-scheme="slate"] .md-footer-meta a {
+    color: #949494; /* Light gray text for contrast */
+}
+
+/* Light Mode Footer */
+body[data-md-color-scheme="default"] .md-footer {
+    background-color: #f5f5f5; /* Match main content background */
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+body[data-md-color-scheme="default"] .md-footer-copyright,
+body[data-md-color-scheme="default"] .md-footer-meta a {
+    color: #4A4A4A; /* Darker gray text */
+}
