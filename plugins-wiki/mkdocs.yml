@@ -1,19 +1,19 @@
-site_url: https://mydoxstudio.github.io/wiki/ 
+site_url: https://mydoxstudio.github.io/wiki/
 site_name: Mydox Studio
 site_description: The official wiki of Mydox Studio
 
 theme:
   name: material
   logo: images/light_logo.png?v=1
-  favicon: images/light_logo.png  # optional, your studio logo
+  favicon: images/light_logo.png # optional, your studio logo
   palette:
-    - scheme: slate        # dark mode default
+    - scheme: slate      # dark mode default
       primary: grey
       accent: light grey
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
-    - scheme: default      # light mode
+    - scheme: default    # light mode
       primary: grey
       accent: light grey
       toggle:
@@ -29,24 +29,11 @@ theme:
     - content.tabs.link
     - content.action.edit
 
-extra_css:
-  - stylesheets/custom.css  # we'll create this next
+# We have removed the 'extra_css' block entirely since its only entry was for custom.css, 
+# which is presumed to be for the custom sidebar layout you no longer want.
 
 extra_templates:
   - discord_button.html
 
-
-nav:
-  - Home: index.md
-  - Plugins:
-      - MydoxHomes:
-          - Overview: plugins/mydoxhomes/overview.md
-          - Installation: plugins/mydoxhomes/install.md
-          - Commands: plugins/mydoxhomes/commands.md
-          - Permissions: plugins/mydoxhomes/permissions.md
-          - API (Optional): plugins/mydoxhomes/api.md
-  - Development:
-      - Contributing: dev/contributing.md
-      - Coding Style: dev/style.md
-      - Build System: dev/build.md
-  - About: about.md
+# The entire 'nav' block has been removed. MkDocs will now automatically 
+# generate the sidebar navigation based on the file structure inside your 'docs/' directory.
